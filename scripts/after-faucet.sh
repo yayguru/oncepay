@@ -37,4 +37,4 @@ kill $PROXYPID 2>/dev/null || true; pkill -f "http.server 4480" || true
 
 node scripts/collect.mjs
 git add docs/deployment.json DEPLOYMENT.md && git commit -m "Aevum testnet deployment + recorded demo run" && git push
-echo "video: video-work/oncepay-demo-testnet.mp4"
+mkdir -p media && cp video-work/oncepay-demo-testnet.mp4 media/ && echo "video: media/oncepay-demo-testnet.mp4"

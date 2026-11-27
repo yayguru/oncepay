@@ -106,7 +106,9 @@ const read = (functionName, args = [], address = VAULT, abi = VAULT_ABI) => pub.
 
 async function refresh() {
   if (!VAULT) {
-    $('vaultKv').innerHTML = '<div>Status</div><div>No vault yet. Open one below, or paste an address.</div>';
+    $('vaultKv').innerHTML = DEP.factory
+      ? '<div>Status</div><div>No vault yet. Open one below, or paste an address.</div>'
+      : '<div>Status</div><div>The Aevum testnet deployment is not published here yet. You can still read any vault by pasting its address.</div>';
     $('sessionKv').innerHTML = '';
     return;
   }

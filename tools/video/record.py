@@ -44,7 +44,7 @@ async def main():
     for f in os.listdir(f'{WORK}/raw'): os.remove(f'{WORK}/raw/{f}')
     async with async_playwright() as p:
         b = await p.chromium.launch(channel='chrome', headless=True)
-        ctx = await b.new_context(viewport={'width': 1024, 'height': 576}, record_video_dir=f'{WORK}/raw', record_video_size={'width': 1280, 'height': 720})
+        ctx = await b.new_context(viewport={'width': 1024, 'height': 576}, record_video_dir=f'{WORK}/raw', record_video_size={'width': 1024, 'height': 576})
         await ctx.add_init_script(SHIM)
         pg = await ctx.new_page()
         T0 = time.monotonic()
