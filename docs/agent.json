@@ -1,0 +1,16 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "OncePay payroll agent",
+  "description": "Turns one plain-English instruction into tUSD8 payouts from an OncePay vault on QDay Aevum testnet. Exactly-once payout IDs, owner caps, approvals and revoke are enforced by the vault contract, not by this agent.",
+  "image": "https://yayguru.github.io/oncepay/og.png",
+  "services": [
+    { "name": "web", "endpoint": "https://yayguru.github.io/oncepay/" },
+    { "name": "source", "endpoint": "https://github.com/yayguru/oncepay" }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [
+    { "agentRegistry": "eip155:44005:see-deployment.json", "agentId": "see-deployment.json" }
+  ],
+  "supportedTrust": ["reputation"]
+}

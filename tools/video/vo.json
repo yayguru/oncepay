@@ -1,0 +1,14 @@
+[
+ {"id":"title","say":"OncePay. Exactly-once stablecoin payroll for AI agents, on QDay's Aevum testnet."},
+ {"id":"problem","say":"Small teams want an AI agent to pay their contractors. But agents retry, crash, and get prompt-injected. A retried payment is a double payment, and a leaked agent key is an open wallet."},
+ {"id":"overview","say":"This is a live OncePay vault holding test U S D 8. The owner set the rules on-chain: an allowlist of payees, fifty cents per payout, seventy cents a day, and anything above twenty-five cents needs approval. The agent acts through a session bound to its E R C 8004 identity."},
+ {"id":"preview","say":"The owner gives one sentence. The agent turns it into two payouts, and previews each one with the vault's own check function. It is the same rule set the contract enforces, so the preview cannot disagree with the chain."},
+ {"id":"pay","say":"The agent signs. Maria gets ten cents, Juan gets twenty. Both appear in the audit trail, read straight from the chain."},
+ {"id":"retry","say":"Now say the agent crashes and runs the same instruction again. Same sentence, same payout IDs, and the vault answers: already done. Even a raw replayed call is recorded as a no-op. Nothing moves."},
+ {"id":"cap","say":"Ask for forty cents to Juan, and the vault says no. It is above Juan's own cap, so nothing is signed."},
+ {"id":"approval","say":"A thirty-cent bonus for Maria is above the approval line. The agent can only queue it. The owner sees it waiting, and approves it with one click."},
+ {"id":"revoke","say":"If anything looks wrong, the owner revokes the agent. One transaction. The very next payout is refused."},
+ {"id":"explorer","say":"Every step is a real transaction you can open on the Aevum explorer.","testnetOnly":true},
+ {"id":"arch","say":"Under the hood: a factory any owner can use, the vault, and a minimal E R C 8004 identity registry, all written for this challenge. Nineteen Foundry tests, including a fuzz test proving check and pay always agree."},
+ {"id":"close","say":"OncePay. Pay once, within limits, revocable anytime. The code is open source on GitHub."}
+]

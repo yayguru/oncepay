@@ -1,0 +1,11 @@
+.env*
+!.env.example
+node_modules/
+out/
+cache/
+broadcast/
+video-work/
+*.log
+docs/deployment.fork.json
+deployments/aevum-fork.json
+deployments/bytecode/

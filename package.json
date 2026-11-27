@@ -1,0 +1,19 @@
+{
+  "name": "oncepay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Exactly-once stablecoin payroll for AI agents on QDay Aevum testnet",
+  "license": "MIT",
+  "scripts": {
+    "build": "forge build && node scripts/export-abi.mjs",
+    "test": "forge test && node --test agent/*.test.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "demo": "node scripts/demo.mjs",
+    "agent": "node agent/cli.mjs",
+    "web": "npx --yes http-server docs -p 4480 -c-1"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  }
+}

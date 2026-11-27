@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OncePay · exactly-once agent payroll on QDay Aevum</title>
+<meta name="description" content="An AI agent pays contractors in tUSD8 on QDay Aevum testnet: exactly once, inside owner caps, with approvals and one-click revoke." />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script type="importmap">{ "imports": { "viem": "https://esm.sh/viem@2.21.0", "viem/": "https://esm.sh/viem@2.21.0/" } }</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">①</span> OncePay <small>on QDay Aevum testnet</small></div>
+  <div class="net" id="net">connecting…</div>
+  <div class="actions">
+    <button class="ghost" id="addNet">Add Aevum</button>
+    <button class="ghost" id="addToken">Add tUSD8</button>
+    <button id="connect">Connect wallet</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Your AI agent pays your contractors.<br/><em>Exactly once.</em> Inside your limits.</h1>
+    <p>Type one sentence. The agent turns it into payouts in tUSD8, previews each one with the vault's own rules, and pays. A retry can never pay twice. Big payouts wait for you. One click revokes the agent.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card" id="vaultCard">
+      <h2>Vault</h2>
+      <div class="kv" id="vaultKv"><div class="muted">Loading…</div></div>
+      <div class="row">
+        <input id="vaultInput" placeholder="Vault address (0x…)" />
+        <button class="ghost" id="loadVault">Open</button>
+      </div>
+      <div class="row" id="myVaults"></div>
+    </div>
+
+    <div class="card" id="sessionCard">
+      <h2>Agent session <span class="tag">ERC-8004 identity</span></h2>
+      <div class="kv" id="sessionKv"><div class="muted">Loading…</div></div>
+      <div class="meter"><div id="meterFill"></div></div>
+      <div class="muted small" id="meterText"></div>
+      <div class="row owner-only">
+        <button class="danger" id="revoke">Revoke agent</button>
+        <button class="ghost" id="pause">Pause vault</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Ask the agent</h2>
+    <textarea id="instr" rows="2">Pay Maria 0.10 for translation and Juan 0.20 for testing, November</textarea>
+    <div class="row">
+      <button id="preview">Preview</button>
+      <button class="ghost" id="payAsAgent" disabled title="Connect the agent's wallet to sign">Pay as agent</button>
+      <span class="muted small" id="agentHint"></span>
+    </div>
+    <table class="tbl" id="planTbl" hidden>
+      <thead><tr><th>Payee</th><th>Amount</th><th>For</th><th>Payout ID</th><th>What the vault will do</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="muted small">The preview calls <code>check()</code> on the vault, the same rule set <code>pay()</code> enforces, so the preview and the chain cannot disagree. Payout ID = keccak(vault, period, payee, memo): the same instruction always maps to the same IDs.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Payees <span class="tag">allowlist</span></h2>
+      <table class="tbl" id="payeeTbl"><thead><tr><th>Name</th><th>Address</th><th>Own cap</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Waiting for approval</h2>
+      <div id="pending" class="muted">None.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>On-chain audit trail</h2>
+    <table class="tbl" id="auditTbl"><thead><tr><th>Block</th><th>Event</th><th>Details</th><th>Tx</th></tr></thead><tbody></tbody></table>
+    <div class="muted small" id="auditNote"></div>
+  </section>
+
+  <section class="card" id="wizard">
+    <h2>Open your own vault <span class="tag">5 steps, testnet only</span></h2>
+    <ol class="steps">
+      <li><b>Create vault</b> (you become the owner) <button class="ghost" data-step="create">Create</button></li>
+      <li><b>Register the agent's ERC-8004 identity</b>, signed by the agent wallet:
+        <input id="wUri" value="https://yayguru.github.io/oncepay/agent.json" /> <button class="ghost" data-step="register">Register</button> <span id="wAgentId" class="muted small"></span></li>
+      <li><b>Add a payee</b> <input id="wPayee" placeholder="0x… address" /> <input id="wLabel" placeholder="Name" size="8" /> <input id="wCap" placeholder="cap, e.g. 0.30" size="8" /> <button class="ghost" data-step="payee">Add</button></li>
+      <li><b>Grant the agent a session</b> agent <input id="wAgent" placeholder="0x… agent" /> id <input id="wId" size="4" /> per payout <input id="wTx" value="0.50" size="5" /> per day <input id="wDay" value="0.70" size="5" /> approve above <input id="wAppr" value="0.25" size="5" /> days <input id="wDays" value="7" size="3" /> <button class="ghost" data-step="grant">Grant</button></li>
+      <li><b>Fund it</b> with tUSD8 <input id="wFund" value="0.50" size="6" /> <button class="ghost" data-step="fund">Deposit</button></li>
+    </ol>
+    <p class="muted small">Get free test tQDAY and tUSD8 at <a href="https://faucet.qday.info/en" target="_blank" rel="noopener">faucet.qday.info</a>. tUSD8 has no real value.</p>
+  </section>
+</main>
+
+<div id="toast" hidden></div>
+<footer>OncePay · MIT · <a href="https://github.com/yayguru/oncepay">source</a> · Built for Aevum Builder Challenge #1 · Testnet only, test tokens only</footer>
+<script type="module" src="js/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1024px;height:576px;zoom:.8;background:radial-gradient(1200px 600px at 20% 10%,#0f2a2a 0,#0b0f14 60%);color:#e7edf5;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+.w{width:1080px}.k{color:#5eead4}h1{font-size:64px;margin:0 0 12px}h2{font-size:40px;margin:0 0 26px}p{font-size:26px;color:#a9b8ca;line-height:1.45;margin:10px 0}
+.box{display:inline-block;border:2px solid #2a3b50;border-radius:14px;padding:12px 18px;margin:6px;font-size:22px;background:#121821}.arrow{color:#5eead4;font-size:26px;margin:0 6px}
+ul{font-size:25px;color:#c8d4e3;line-height:1.6}small{color:#7d8ea3;font-size:18px}
+</style></head><body><div class="w" id="w"></div><script>
+const S={
+title:`<h1><span class="k">①</span> OncePay</h1><h2>Exactly-once stablecoin payroll for AI agents</h2><p>tUSD8 · QDay Aevum testnet (chain 44005) · ERC-8004 agent identity</p><p><small>Aevum Builder Challenge #1</small></p>`,
+problem:`<h2>The problem</h2><ul><li>Agents <b>retry</b>, crash and replay calls → a retried payment is a <b>double payment</b></li><li>A leaked or prompt-injected agent key is an <b>open wallet</b></li><li>Owners need caps, approvals and a <b>kill switch</b> the agent cannot bypass</li></ul>`,
+arch:`<h2>How it works</h2><div><span class="box">Owner wallet</span><span class="arrow">→</span><span class="box">OncePayFactory</span><span class="arrow">→</span><span class="box"><b>OncePayVault</b><br><small>caps · allowlist · approvals · revoke · pause</small></span></div>
+<div style="margin-top:14px"><span class="box">Agent (CLI or web)<br><small>sentence → plan → check() → pay()</small></span><span class="arrow">→</span><span class="box">payoutId = keccak(vault, period, payee, memo)</span><span class="arrow">→</span><span class="box">tUSD8 to payee</span></div>
+<div style="margin-top:14px"><span class="box">AgentIdentityRegistry<br><small>ERC-8004 identity · session bound to agentId</small></span></div>
+<p style="margin-top:22px">19 Foundry tests incl. a fuzz test that <b>check()</b> and <b>pay()</b> always agree · 5 agent tests</p>`,
+close:`<h1><span class="k">①</span> OncePay</h1><h2>Pay once. Within limits. Revocable anytime.</h2><p>github.com/yayguru/oncepay</p><p>yayguru.github.io/oncepay</p><p><small>NOTE</small></p>`};
+const q=new URLSearchParams(location.search);document.getElementById('w').innerHTML=S[q.get('s')].replace('NOTE',q.get('note')||'Testnet only · test tokens only · MIT');
+</script></body></html>
