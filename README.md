@@ -15,10 +15,10 @@ Built for **Aevum Builder Challenge #1** (DoraHacks, QDay). Testnet only, test t
 
 | | |
 |---|---|
-| Web app | https://yayguru.github.io/oncepay/ |
+| Live demo (web app) | https://yayguru.github.io/oncepay/ |
 | Network | QDay Aevum testnet, chain id `44005`, RPC `https://rpc-test.qday.info`, explorer https://explorer-test.qday.info |
 | Stablecoin | tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals, official) |
-| Live addresses and tx hashes | [DEPLOYMENT.md](DEPLOYMENT.md) (generated from chain logs) |
+| Live addresses and tx hashes | `DEPLOYMENT.md`, generated from chain logs by `scripts/after-faucet.sh` once the testnet deploy runs (pending faucet funds) |
 | Demo video | see the DoraHacks BUIDL page |
 
 ---

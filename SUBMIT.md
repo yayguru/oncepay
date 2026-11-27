@@ -44,7 +44,7 @@ OncePay lets an AI agent pay contractors in tUSD8 on QDay Aevum testnet without 
 ## Links
 - GitHub: https://github.com/yayguru/oncepay
 - Web app: https://yayguru.github.io/oncepay/
-- Live addresses + every tx hash: https://github.com/yayguru/oncepay/blob/main/DEPLOYMENT.md
+- Live addresses + every tx hash: https://github.com/yayguru/oncepay/blob/main/DEPLOYMENT.md (exists only after `scripts/after-faucet.sh` runs; check it returns 200 before pasting)
 - Demo video: <YouTube unlisted link>
 
 ## Tags
