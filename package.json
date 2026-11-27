@@ -11,7 +11,8 @@
     "deploy": "node scripts/deploy.mjs",
     "demo": "node scripts/demo.mjs",
     "agent": "node agent/cli.mjs",
-    "web": "npx --yes http-server docs -p 4480 -c-1"
+    "web": "npx --yes http-server docs -p 4480 -c-1",
+    "postinstall": "test -f lib/forge-std/src/Test.sol || git submodule update --init lib/forge-std || echo 'run: git submodule update --init'"
   },
   "dependencies": {
     "viem": "^2.21.0"
