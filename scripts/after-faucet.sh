@@ -27,7 +27,7 @@ for c in registry:AgentIdentityRegistry factory:OncePayFactory; do
 done
 
 # record the demo on the live chain through the real web app
-(cd docs && python3 -m http.server 4480 >/tmp/oncepay-web.log 2>&1 &) ; WEBPID=$!
+(cd docs && nohup python3 -m http.server 4480 >/tmp/oncepay-web.log 2>&1 &)
 RPC_URL=$R node tools/signer-proxy.mjs >/tmp/oncepay-proxy.log 2>&1 & PROXYPID=$!
 sleep 2
 python3 tools/video/tts.py video-work
